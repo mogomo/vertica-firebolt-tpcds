@@ -1,0 +1,8 @@
+scale=10
+load_seconds=42.036
+index_seconds=0.003
+stats_seconds=0.003
+settle_seconds=0.618
+load_jobs=4
+storage_bytes=3239403124
+index_bytes=0

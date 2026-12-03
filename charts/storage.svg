@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="364" viewBox="0 0 776 364" role="img" aria-label="Size in the database (Vertica: all projections; Firebolt: compressed tables) (baseline)">
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #52514e; }
+  .ink { fill: #0b0b0b; } .muted { fill: #898781; } .title { font-size: 14px; font-weight: 600; fill: #0b0b0b; }
+  .grid { stroke: #e1e0d9; stroke-width: 1; } .axis { stroke: #c3c2b7; stroke-width: 1; }
+  .bg { fill: #fcfcfb; } .val { font-variant-numeric: tabular-nums; }
+  .note { fill: #ffffff; stroke: #898781; stroke-width: 1; } .pointer { stroke: #898781; stroke-width: 1; }
+  .s0 { fill: #2a78d6; } .s1 { fill: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #c3c2b7; } .ink, .title { fill: #ffffff; } .muted { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .bg { fill: #1a1a19; }
+    .note { fill: #232322; stroke: #898781; }
+    .s0 { fill: #3987e5; } .s1 { fill: #d95926; }
+  }
+</style>
+<rect class="bg" width="776" height="364"/>
+<text class="title" x="60" y="22">Size in the database (Vertica: all projections; Firebolt: compressed tables) (baseline)</text>
+<text class="ink" x="60" y="41" font-size="12">How to read: one bar per product; the bar is the space the data takes, so lower is better</text>
+<rect class="s0" x="60" y="50" width="10" height="10" rx="2"/><text x="74" y="59">Vertica</text>
+<rect class="s1" x="141" y="50" width="10" height="10" rx="2"/><text x="155" y="59">Firebolt</text>
+<line class="grid" x1="60" x2="756" y1="294.0" y2="294.0"/><text class="muted val" x="52" y="298.0" text-anchor="end">0</text>
+<line class="grid" x1="60" x2="756" y1="239.0" y2="239.0"/><text class="muted val" x="52" y="243.0" text-anchor="end">12.5</text>
+<line class="grid" x1="60" x2="756" y1="184.0" y2="184.0"/><text class="muted val" x="52" y="188.0" text-anchor="end">25</text>
+<line class="grid" x1="60" x2="756" y1="129.0" y2="129.0"/><text class="muted val" x="52" y="133.0" text-anchor="end">37.5</text>
+<line class="grid" x1="60" x2="756" y1="74.0" y2="74.0"/><text class="muted val" x="52" y="78.0" text-anchor="end">50</text>
+<line class="axis" x1="60" x2="756" y1="294" y2="294"/>
+<text class="ink" x="140.0" y="314" text-anchor="middle">SF10</text>
+<path class="s0" d="M80.0,294.0 V280.1 Q80.0,276.1 84.0,276.1 H104.0 Q108.0,276.1 108.0,280.1 V294.0 Z"><title>Vertica, SF10: 4.07 GB</title></path><text class="ink val" x="94.0" y="270.1" text-anchor="middle" font-size="11">4.07 GB</text>
+<path class="s1" d="M140.0,294.0 V283.7 Q140.0,279.7 144.0,279.7 H164.0 Q168.0,279.7 168.0,283.7 V294.0 Z"><title>Firebolt, SF10: 3.24 GB</title></path><text class="ink val" x="154.0" y="273.7" text-anchor="middle" font-size="11">3.24 GB</text>
+<text class="ink" x="300.0" y="314" text-anchor="middle">SF100</text>
+<path class="s0" d="M240.0,294.0 V125.7 Q240.0,121.7 244.0,121.7 H264.0 Q268.0,121.7 268.0,125.7 V294.0 Z"><title>Vertica, SF100: 39.2 GB</title></path><text class="ink val" x="254.0" y="115.7" text-anchor="middle" font-size="11">39.2 GB</text>
+<path class="s1" d="M300.0,294.0 V163.2 Q300.0,159.2 304.0,159.2 H324.0 Q328.0,159.2 328.0,163.2 V294.0 Z"><title>Firebolt, SF100: 30.6 GB</title></path><text class="ink val" x="314.0" y="153.2" text-anchor="middle" font-size="11">30.6 GB</text>
+<text class="muted" x="60" y="356" font-size="11">Same machine, flat files, queries and procedure; lower is better</text>
+</svg>

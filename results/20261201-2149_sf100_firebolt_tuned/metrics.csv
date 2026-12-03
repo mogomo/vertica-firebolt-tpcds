@@ -1,0 +1,47 @@
+metric,value,unit
+product,Firebolt,
+product_version,5.0.0-pre.0.20261201125223.ec67c91cfa34,
+deployment,"Firebolt Core, 1 node, Docker image ghcr.io/firebolt-db/engine@sha256:4c4ec77396040738e23a15c127d446f05fb4cb99c2db3b62f3c590b5171048d2",
+scale_factor,100,
+tables,24,
+total_rows,959037905,rows
+raw_data_bytes,102462055422,bytes
+stored_bytes,30626649908,bytes
+compression_ratio,3.35,raw/stored
+index_bytes,0,bytes
+stored_bytes_without_indexes,30626649908,bytes
+compression_ratio_without_indexes,3.35,raw/stored
+datagen_seconds,226.311,s
+load_seconds,309.979,s
+load_parallel_tables,4,
+load_throughput,330.5,MB/s raw
+load_rows_per_second,3093880,rows/s
+index_seconds,0.003,s
+stats_seconds,0.003,s
+iterations,3,
+queries,99,
+queries_ok_all_iterations,97,
+queries_not_finished,2,queries
+queries_not_finished_list,38:900 85:900,query:limit_s
+power_iteration_1_seconds,2154.8,s
+power_iteration_2_seconds,2130.2,s
+power_iteration_3_seconds,2131.8,s
+power_best_iteration_seconds,2130.2,s
+power_best_iteration_is_lower_bound,yes,
+power_best_iteration_server_seconds,323.2,s
+geomean_best_iteration_seconds,0.822,s
+power_sum_best_per_query_seconds,2126.5,s
+geomean_best_per_query_seconds,0.931,s
+best_per_query_is_lower_bound,yes,
+queries_under_1s_best,59,queries
+max_query_memory_acquired_mb,108174,MB
+spill_bytes_per_iteration,317811943199,bytes
+spill_events_per_iteration,2,events
+machine,Dell Inc. Precision 3591 (laptop),
+cpu,"Intel(R) Core(TM) Ultra 7 165H - 1 socket(s), 16 cores, 22 threads, max 5000 MHz, L3 24 MiB (1 instance)",
+memory,"61.0 GiB RAM, 8.0 GiB swap",
+storage,"953.9G NVMe SSD (BC901 NVMe SK hynix 1024GB), ext4",
+os,"Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic",
+setting_engine_settings,"sql/firebolt/config.yaml (max_server_memory_usage 40GiB, telemetry off); result cache off; subresult cache on, cleared (CLEAR QUERY CACHE) before every query, outside the timed part; further settings: none",
+setting_network,telemetry off in the configuration; outgoing traffic of the container blocked by a host firewall rule during the runs (firewall.txt),
+setting_tables,"24 tables, primary indexes: call_center(cc_call_center_sk) catalog_page(cp_catalog_page_sk) catalog_returns(cr_returned_date_sk, cr_item_sk) catalog_sales(cs_sold_date_sk, cs_item_sk) customer(c_customer_sk) customer_address(ca_address_sk) customer_demographics(cd_demo_sk) date_dim(d_date_sk) household_demographics(hd_demo_sk) income_band(ib_income_band_sk) inventory(inv_date_sk, inv_item_sk) item(i_item_sk) promotion(p_promo_sk) reason(r_reason_sk) ship_mode(sm_ship_mode_sk) store(s_store_sk) store_returns(sr_returned_date_sk, sr_item_sk) store_sales(ss_sold_date_sk, ss_item_sk) time_dim(t_time_sk) warehouse(w_warehouse_sk) web_page(wp_web_page_sk) web_returns(wr_returned_date_sk, wr_item_sk) web_sales(ws_sold_date_sk, ws_item_sk) web_site(web_site_sk)",

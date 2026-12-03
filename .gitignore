@@ -1,0 +1,24 @@
+# private working notes and local settings (host address, credentials, local paths) - never committed
+STATUS.md
+config.env
+# run timelines (events, traces, host samples) for the film: kept private, publish only what is chosen
+private/
+# toolkit build, generated data, generated queries, query output, scratch
+work/
+*.log
+__pycache__/
+# manim render output
+video/media/
+video/output/
+video/manim/media/
+video/manim/output/
+# video: this machine's paths, transcriptions and draft voice, recordings (kept out until the owner decides)
+video/manim/local.env
+video/work/
+video/AUDIO/
+# the narration file and its sources (only the spoken words, video/narration.md, are published)
+video/*.docx
+video/narration_src/
+# Office lock files, macOS folder files
+~$*
+.DS_Store

@@ -1,0 +1,6 @@
+# firewall rules (packets bytes ...) at the end of the run; logged attempts since 2026-12-03 11:49:32
+DOCKER-USER        0        0 LOG        all  --  docker0 !docker0  0.0.0.0/0            0.0.0.0/0            ctstate NEW limit: avg 6/min burst 5 /* fbtpcds-telemetry-block */ LOG flags 0 level 4 prefix "fbtpcds-out:"
+DOCKER-USER        0        0 DROP       all  --  docker0 !docker0  0.0.0.0/0            0.0.0.0/0            ctstate NEW /* fbtpcds-telemetry-block */
+INPUT        0        0 LOG        all  --  docker0 *       0.0.0.0/0            0.0.0.0/0            ctstate NEW limit: avg 6/min burst 5 /* fbtpcds-telemetry-block */ LOG flags 0 level 4 prefix "fbtpcds-out:"
+INPUT        0        0 DROP       all  --  docker0 *       0.0.0.0/0            0.0.0.0/0            ctstate NEW /* fbtpcds-telemetry-block */
+no outgoing connection attempt logged

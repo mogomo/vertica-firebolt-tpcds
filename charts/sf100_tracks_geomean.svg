@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1202.6" height="435" viewBox="0 0 1202.6 435" role="img" aria-label="SF100: Geometric mean of the best time per query (all 99), baseline and tuned">
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #52514e; }
+  .ink { fill: #0b0b0b; } .muted { fill: #898781; } .title { font-size: 14px; font-weight: 600; fill: #0b0b0b; }
+  .grid { stroke: #e1e0d9; stroke-width: 1; } .axis { stroke: #c3c2b7; stroke-width: 1; }
+  .bg { fill: #fcfcfb; } .val { font-variant-numeric: tabular-nums; }
+  .note { fill: #ffffff; stroke: #898781; stroke-width: 1; } .pointer { stroke: #898781; stroke-width: 1; }
+  .s0 { fill: #2a78d6; } .s1 { fill: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #c3c2b7; } .ink, .title { fill: #ffffff; } .muted { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .bg { fill: #1a1a19; }
+    .note { fill: #232322; stroke: #898781; }
+    .s0 { fill: #3987e5; } .s1 { fill: #d95926; }
+  }
+</style>
+<rect class="bg" width="1202.6" height="435"/>
+<text class="title" x="60" y="22">SF100: Geometric mean of the best time per query (all 99), baseline and tuned</text>
+<text class="ink" x="60" y="41" font-size="12">How to read: one bar per product in each step of tuning; the bar is the time of a typical query, so lower is better</text>
+<rect class="s0" x="60" y="50" width="10" height="10" rx="2"/><text x="74" y="59">Vertica</text>
+<rect class="s1" x="141" y="50" width="10" height="10" rx="2"/><text x="155" y="59">Firebolt</text>
+<rect class="s1" x="229" y="50" width="10" height="10" rx="2" fill-opacity="0.45" stroke="#898781" stroke-dasharray="3 2" stroke-width="1"/><text x="243" y="59">Firebolt, pale bar: includes queries it did not finish (see the note above the bar)</text>
+<line class="grid" x1="60" x2="1182.6" y1="365.0" y2="365.0"/><text class="muted val" x="52" y="369.0" text-anchor="end">0</text>
+<line class="grid" x1="60" x2="1182.6" y1="310.0" y2="310.0"/><text class="muted val" x="52" y="314.0" text-anchor="end">0.5</text>
+<line class="grid" x1="60" x2="1182.6" y1="255.0" y2="255.0"/><text class="muted val" x="52" y="259.0" text-anchor="end">1</text>
+<line class="grid" x1="60" x2="1182.6" y1="200.0" y2="200.0"/><text class="muted val" x="52" y="204.0" text-anchor="end">1.5</text>
+<line class="grid" x1="60" x2="1182.6" y1="145.0" y2="145.0"/><text class="muted val" x="52" y="149.0" text-anchor="end">2</text>
+<line class="axis" x1="60" x2="1182.6" y1="365" y2="365"/>
+<text class="ink" x="247.1" y="385" text-anchor="middle">Baseline</text>
+<path class="s0" d="M80.1,365.0 V221.8 Q80.1,217.8 84.1,217.8 H104.1 Q108.1,217.8 108.1,221.8 V365.0 Z"><title>Vertica, Baseline: 1.34 s</title></path><text class="ink val" x="94.1" y="211.8" text-anchor="middle" font-size="11">1.34 s</text>
+<path class="s1" d="M247.1,365.0 V266.6 Q247.1,262.6 251.1,262.6 H271.1 Q275.1,262.6 275.1,266.6 V365.0 Z" fill-opacity="0.45" stroke="#898781" stroke-dasharray="3 2" stroke-width="1"><title>Firebolt, Baseline: ≥ 0.93 s - Firebolt stopped queries 38 and 85 itself: not enough free disk for its temporary data. Each is counted at 900 s, so the real value is higher.</title></path><text class="ink val" x="261.1" y="256.6" text-anchor="middle" font-size="11">≥ 0.93 s</text>
+<text class="ink" x="621.3" y="385" text-anchor="middle">Tuned design</text>
+<path class="s0" d="M454.3,365.0 V223.4 Q454.3,219.4 458.3,219.4 H478.3 Q482.3,219.4 482.3,223.4 V365.0 Z"><title>Vertica, Tuned design: 1.32 s</title></path><text class="ink val" x="468.3" y="213.4" text-anchor="middle" font-size="11">1.32 s</text>
+<path class="s1" d="M621.3,365.0 V280.7 Q621.3,276.7 625.3,276.7 H645.3 Q649.3,276.7 649.3,280.7 V365.0 Z" fill-opacity="0.45" stroke="#898781" stroke-dasharray="3 2" stroke-width="1"><title>Firebolt, Tuned design: ≥ 0.80 s - Firebolt stopped queries 38 and 85 itself: not enough free disk for its temporary data. Each is counted at 900 s, so the real value is higher.</title></path><text class="ink val" x="635.3" y="270.7" text-anchor="middle" font-size="11">≥ 0.80 s</text>
+<text class="ink" x="995.5" y="385" text-anchor="middle">Tuned design + rewritten queries</text>
+<path class="s0" d="M828.5,365.0 V251.7 Q828.5,247.7 832.5,247.7 H852.5 Q856.5,247.7 856.5,251.7 V365.0 Z"><title>Vertica, Tuned design + rewritten queries: 1.07 s</title></path><text class="ink val" x="842.5" y="241.7" text-anchor="middle" font-size="11">1.07 s</text>
+<path class="s1" d="M995.5,365.0 V297.8 Q995.5,293.8 999.5,293.8 H1019.5 Q1023.5,293.8 1023.5,297.8 V365.0 Z"><title>Firebolt, Tuned design + rewritten queries: 0.65 s</title></path><text class="ink val" x="1009.5" y="287.8" text-anchor="middle" font-size="11">0.65 s</text>
+<rect class="note" x="84.0" y="74.0" width="354.2" height="53.0" rx="4"/>
+<text class="ink" x="91.0" y="90.0" font-size="11" font-weight="600">Firebolt stopped queries 38 and 85 itself:</text>
+<text class="muted" x="91.0" y="104.0" font-size="11">not enough free disk for its temporary data.</text>
+<text class="muted" x="91.0" y="118.0" font-size="11">Each is counted at 900 s, so the real value is higher.</text>
+<line class="pointer" x1="261.1" x2="261.1" y1="127.0" y2="241.6"/>
+<rect class="note" x="458.2" y="74.0" width="354.2" height="53.0" rx="4"/>
+<text class="ink" x="465.2" y="90.0" font-size="11" font-weight="600">Firebolt stopped queries 38 and 85 itself:</text>
+<text class="muted" x="465.2" y="104.0" font-size="11">not enough free disk for its temporary data.</text>
+<text class="muted" x="465.2" y="118.0" font-size="11">Each is counted at 900 s, so the real value is higher.</text>
+<line class="pointer" x1="635.3" x2="635.3" y1="127.0" y2="255.7"/>
+<text class="muted" x="60" y="427" font-size="11">Lower is better; ≥ = lower bound: the note above the bar says why</text>
+</svg>

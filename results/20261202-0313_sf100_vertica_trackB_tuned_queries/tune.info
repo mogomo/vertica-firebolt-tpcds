@@ -1,0 +1,6 @@
+# tuned design of this run (written after the run): sql/vertica/tuned/*.sql, applied before the run in steps;
+# the time is from ./tpcds.sh tune on the same schema after dropping the design (2026-12-02 03:35, same design, 57 projections);
+# the size is the sum of v_monitor.projection_storage in this run's projection_storage.csv
+note=sql/vertica/tuned/*.sql
+tune_seconds=338.980
+tuned_storage_bytes=77928120370

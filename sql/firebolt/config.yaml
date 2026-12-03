@@ -1,0 +1,9 @@
+# Firebolt Core engine configuration for the benchmark (mounted as
+# /var/lib/firebolt/config.yaml by scripts/firebolt/server.sh).
+# Memory budget about 40 GB, as for Vertica; all 22 threads (default: 0 = automatic).
+# Telemetry off (also DO_NOT_TRACK=1 in the container environment).
+schema_version: "1.0"
+engine:
+  max_server_memory_usage: 40GiB
+telemetry:
+  enabled: false

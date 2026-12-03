@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="364" viewBox="0 0 752 364" role="img" aria-label="Bulk load of the flat files (baseline)">
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #52514e; }
+  .ink { fill: #0b0b0b; } .muted { fill: #898781; } .title { font-size: 14px; font-weight: 600; fill: #0b0b0b; }
+  .grid { stroke: #e1e0d9; stroke-width: 1; } .axis { stroke: #c3c2b7; stroke-width: 1; }
+  .bg { fill: #fcfcfb; } .val { font-variant-numeric: tabular-nums; }
+  .note { fill: #ffffff; stroke: #898781; stroke-width: 1; } .pointer { stroke: #898781; stroke-width: 1; }
+  .s0 { fill: #2a78d6; } .s1 { fill: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #c3c2b7; } .ink, .title { fill: #ffffff; } .muted { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .bg { fill: #1a1a19; }
+    .note { fill: #232322; stroke: #898781; }
+    .s0 { fill: #3987e5; } .s1 { fill: #d95926; }
+  }
+</style>
+<rect class="bg" width="752" height="364"/>
+<text class="title" x="60" y="22">Bulk load of the flat files (baseline)</text>
+<text class="ink" x="60" y="41" font-size="12">How to read: one bar per product; the bar is the time to load the flat files, so lower is better</text>
+<rect class="s0" x="60" y="50" width="10" height="10" rx="2"/><text x="74" y="59">Vertica</text>
+<rect class="s1" x="141" y="50" width="10" height="10" rx="2"/><text x="155" y="59">Firebolt</text>
+<line class="grid" x1="60" x2="732" y1="294.0" y2="294.0"/><text class="muted val" x="52" y="298.0" text-anchor="end">0</text>
+<line class="grid" x1="60" x2="732" y1="239.0" y2="239.0"/><text class="muted val" x="52" y="243.0" text-anchor="end">150</text>
+<line class="grid" x1="60" x2="732" y1="184.0" y2="184.0"/><text class="muted val" x="52" y="188.0" text-anchor="end">300</text>
+<line class="grid" x1="60" x2="732" y1="129.0" y2="129.0"/><text class="muted val" x="52" y="133.0" text-anchor="end">450</text>
+<line class="grid" x1="60" x2="732" y1="74.0" y2="74.0"/><text class="muted val" x="52" y="78.0" text-anchor="end">600</text>
+<line class="axis" x1="60" x2="732" y1="294" y2="294"/>
+<text class="ink" x="140.0" y="314" text-anchor="middle">SF10</text>
+<path class="s0" d="M80.0,294.0 V285.6 Q80.0,281.6 84.0,281.6 H104.0 Q108.0,281.6 108.0,285.6 V294.0 Z"><title>Vertica, SF10: 33.8 s</title></path><text class="ink val" x="94.0" y="275.6" text-anchor="middle" font-size="11">33.8 s</text>
+<path class="s1" d="M140.0,294.0 V282.6 Q140.0,278.6 144.0,278.6 H164.0 Q168.0,278.6 168.0,282.6 V294.0 Z"><title>Firebolt, SF10: 42.0 s</title></path><text class="ink val" x="154.0" y="272.6" text-anchor="middle" font-size="11">42.0 s</text>
+<text class="ink" x="300.0" y="314" text-anchor="middle">SF100</text>
+<path class="s0" d="M240.0,294.0 V135.3 Q240.0,131.3 244.0,131.3 H264.0 Q268.0,131.3 268.0,135.3 V294.0 Z"><title>Vertica, SF100: 444 s</title></path><text class="ink val" x="254.0" y="125.3" text-anchor="middle" font-size="11">444 s</text>
+<path class="s1" d="M300.0,294.0 V184.3 Q300.0,180.3 304.0,180.3 H324.0 Q328.0,180.3 328.0,184.3 V294.0 Z"><title>Firebolt, SF100: 310 s</title></path><text class="ink val" x="314.0" y="174.3" text-anchor="middle" font-size="11">310 s</text>
+<text class="muted" x="60" y="356" font-size="11">Same machine, flat files, queries and procedure; lower is better</text>
+</svg>

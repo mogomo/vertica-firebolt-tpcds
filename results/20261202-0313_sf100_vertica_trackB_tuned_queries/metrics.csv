@@ -1,0 +1,46 @@
+metric,value,unit
+product,Vertica,
+product_version,26.3.0-2,
+deployment,"Enterprise mode, 1 node(s)",
+scale_factor,100,
+tables,24,
+total_rows,959037905,rows
+raw_data_bytes,102462055422,bytes
+stored_bytes,39165259075,bytes
+compression_ratio,2.62,raw/stored
+index_bytes,0,bytes
+stored_bytes_without_indexes,39165259075,bytes
+compression_ratio_without_indexes,2.62,raw/stored
+datagen_seconds,231.080,s
+load_seconds,443.621,s
+load_parallel_tables,4,
+load_throughput,231.0,MB/s raw
+load_rows_per_second,2161841,rows/s
+index_seconds,0.003,s
+stats_seconds,11.277,s
+tune_seconds,338.980,s
+tuned_stored_bytes,77928120370,bytes
+iterations,3,
+queries,99,
+queries_ok_all_iterations,99,
+queries_not_finished,0,queries
+power_iteration_1_seconds,348.1,s
+power_iteration_2_seconds,346.6,s
+power_iteration_3_seconds,347.6,s
+power_best_iteration_seconds,346.6,s
+power_best_iteration_is_lower_bound,no,
+power_best_iteration_server_seconds,344.0,s
+geomean_best_iteration_seconds,1.080,s
+power_sum_best_per_query_seconds,344.1,s
+geomean_best_per_query_seconds,1.066,s
+best_per_query_is_lower_bound,no,
+queries_under_1s_best,53,queries
+max_query_memory_acquired_mb,23134,MB
+spill_events_per_iteration,176,events
+machine,Dell Inc. Precision 3591 (laptop),
+cpu,"Intel(R) Core(TM) Ultra 7 165H - 1 socket(s), 16 cores, 22 threads, max 5000 MHz, L3 24 MiB (1 instance)",
+memory,"61.0 GiB RAM, 8.0 GiB swap",
+storage,"953.9G NVMe SSD (BC901 NVMe SK hynix 1024GB), ext4",
+os,"Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic",
+setting_resource_pool,"benchmark pool tpcds_pool: memorysize=65%, maxmemorysize=none, plannedconcurrency=2, executionparallelism=AUTO",
+setting_projections,"57 projections (26 super-projections), PROJECTIONS=designed",
