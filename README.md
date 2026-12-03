@@ -481,30 +481,6 @@ queries, power run; Docker stopped afterwards). `ONLY=vertica|firebolt` runs one
 Every step has a time limit, so the chain cannot hang. The Firebolt Core image is pulled
 from its official registry, pinned by digest; it is not part of this repository.
 
-## Disclaimer
-
-**Provided as is.** The scripts, settings, results and documents in this repository are
-provided "as is", without warranty of any kind, express or implied. The author accepts no
-responsibility or liability for any damage, data loss, cost or other consequence of using
-them, or of any decision based on the results. The scripts change OS settings and
-firewall rules, start Docker, and drop and create database schemas: run them only on a
-machine set aside for testing, and read them first.
-
-**One node, one machine.** Both products ran on a single machine, Vertica as a one-node
-database and Firebolt Core as one node. Both are built to scale out over several nodes;
-on a cluster, or on a server with more memory, cores and disks, both would probably show
-better results than here.
-
-**Not a TPC-DS result.** This is not an official TPC-DS benchmark result. The workload is
-derived from TPC-DS: the TPC-DS toolkit is used to generate the data and the queries, but
-the run rules of the TPC (throughput test, data maintenance, auditing, pricing) are not
-followed, so the numbers cannot be compared with published TPC-DS results. TPC-DS is a
-trademark of the Transaction Processing Performance Council. The toolkit is downloaded
-from its own repository under its own license and is not part of this repository.
-
-**One workload.** The results describe one workload (decision support, one query stream)
-on one machine; other workloads and other hardware can give different results.
-
 ## License
 
 [MIT](LICENSE): free to use, copy, modify and distribute, with the copyright notice; no
@@ -533,3 +509,32 @@ COMPARISON.md, charts/    side-by-side tables and charts of the published runs (
 BLOG.md                   the article about the results
 LICENSE                   MIT license
 ```
+
+## Disclaimer
+
+**A private demonstration.** This is a private, personal demonstration. It is not part of
+Rocket Software's Vertica offering and is not endorsed by Rocket Software or Firebolt. All
+product names, company names and logos are the property of their respective owners and are
+mentioned for reference only.
+
+**Provided as is.** The scripts, settings, results and documents in this repository are
+provided "as is", without warranty of any kind, express or implied. The author accepts no
+responsibility or liability for any damage, data loss, cost or other consequence of using
+them, or of any decision based on the results. The scripts change OS settings and
+firewall rules, start Docker, and drop and create database schemas: run them only on a
+machine set aside for testing, and read them first.
+
+**One node, one machine.** Both products ran on a single machine, Vertica as a one-node
+database and Firebolt Core as one node. Both are built to scale out over several nodes;
+on a cluster, or on a server with more memory, cores and disks, both would probably show
+better results than here.
+
+**Not a TPC-DS result.** This is not an official TPC-DS benchmark result. The workload is
+derived from TPC-DS: the TPC-DS toolkit is used to generate the data and the queries, but
+the run rules of the TPC (throughput test, data maintenance, auditing, pricing) are not
+followed, so the numbers cannot be compared with published TPC-DS results. TPC-DS is a
+trademark of the Transaction Processing Performance Council. The toolkit is downloaded
+from its own repository under its own license and is not part of this repository.
+
+**One workload.** The results describe one workload (decision support, one query stream)
+on one machine; other workloads and other hardware can give different results.
