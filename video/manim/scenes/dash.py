@@ -7,7 +7,7 @@ the chart, that grow while Firebolt runs its long queries; at the right four pan
 from kit import *
 import facts as F
 
-CX0, CX1, CY0, CY1 = -5.75, 1.75, -2.75, 1.05      # the plot
+CX0, CX1, CY0, CY1 = -5.75, 1.75, -2.5, 1.05       # the plot (room below for the time axis title and the legend)
 RX0, RX1 = 2.75, 6.55                                # the panels at the right
 NAMES = {"vertica": ("Vertica", VERT), "firebolt": ("Firebolt", FB)}
 GAUGE_MAX = 400.0                                    # GB, full width of the gauge
@@ -21,6 +21,16 @@ def panel(x0, x1, y0, y1):
 def mmss(s: float) -> str:
     s = int(s)
     return f"{s // 60:02d}:{s % 60:02d}"
+
+
+def stopped(track: str, q: str, at, again: bool = False):
+    """The callout of a query Firebolt stopped itself (owner rule: who stopped it, why, after how long, Vertica's
+    time; a pale or missing bar must never look as if we cut Firebolt short). at: its centre, as in callouts."""
+    _, s, e, st = next(x for x in F.trace("firebolt", track) if x[0] == q)
+    assert st != "ok", (track, q)
+    return ("firebolt", q, [[(f"Query {int(q)}: ", CORAL), ("Firebolt stopped it itself" + (" again" if again else ""), WHITE_SOFT)],
+                            [(f"after {e - s:.0f} s: not enough free disk", GRAY_TEXT)],
+                            [(f"Vertica: {F.best('vertica', track)[q]:.1f} s", VERT)]], at)
 
 
 class Dashboard:
@@ -48,10 +58,15 @@ class Dashboard:
         step = 300 if self.T > 900 else 120
         for t in range(0, int(T) + 1, step):
             g.add(body(mmss(t), size=11, color=GRAY_DIM).move_to([self.xs(t), CY0 - 0.2, 0]))
+        # the time axis says what it is (owner 2026-12-03: "not clear what the bottom axis represents")
+        g.add(body("time since the run started · mm:ss · each system ran alone · replay sped up", size=12, color=GRAY_TEXT)
+              .move_to([(CX0 + CX1) / 2, CY0 - 0.45, 0]))
         lg = VGroup(*[VGroup(Line(ORIGIN, RIGHT * 0.45).set_stroke(c, 3), body(n, size=13, color=WHITE_SOFT)).arrange(RIGHT, buff=0.12)
                       for n, c in NAMES.values()])
-        lg.add(body("test clock, sped up · each system alone on the machine", size=12, color=GRAY_DIM))
-        g.add(lg.arrange(RIGHT, buff=0.45).move_to([(CX0 + CX1) / 2, CY0 - 0.52, 0]))
+        if bands:                                     # the shaded bands say what they are (owner: "empty space between the dashed lines")
+            sw = Rectangle(width=0.45, height=0.22).set_fill(AMBER, 0.16).set_stroke(AMBER, 1, 0.6)
+            lg.add(VGroup(sw, body("shaded: Firebolt busy with one long query", size=13, color=WHITE_SOFT)).arrange(RIGHT, buff=0.12))
+        g.add(lg.arrange(RIGHT, buff=0.45).move_to([(CX0 + CX1) / 2, CY0 - 0.8, 0]))
         g.add(panel(RX0, RX1, 0.45, 1.75), caps("Test clock · mm:ss", size=11, color=GRAY_TEXT, spacing=0.12).move_to([RX0 + 0.25, 1.5, 0], aligned_edge=LEFT))
         g.add(panel(RX0, RX1, -0.95, 0.3), caps("Temp files on disk, GB", size=11, color=GRAY_TEXT, spacing=0.12).move_to([RX0 + 0.25, 0.05, 0], aligned_edge=LEFT))
         g.add(panel(RX0, RX1, -2.3, -1.1), caps("Queries finished", size=11, color=GRAY_TEXT, spacing=0.12).move_to([RX0 + 0.25, -1.35, 0], aligned_edge=LEFT))
@@ -81,7 +96,7 @@ class Dashboard:
             v = g
         return v
 
-    def _band(self, q, s, e):
+    def _band(self, q, s, e, st):
         def mk():
             t = self.clock.get_value()
             if t < s:
@@ -93,12 +108,16 @@ class Dashboard:
             if t >= e:
                 edges.add(DashedLine([x1, CY0, 0], [x1, CY1 + 0.05, 0], dash_length=0.05).set_stroke(AMBER, 1, 0.5))
             lab = num(f"query {int(q)}", size=13, color=AMBER)
+            if t >= e and st != "ok":                      # stopped: say so above the band, who stopped it if it fits
+                lab = num(f"query {int(q)} · stopped by Firebolt", size=13, color=CORAL)
+                if lab.width > x1 - x0 + 0.3:
+                    lab = num(f"query {int(q)} · stopped", size=13, color=CORAL)
             lab.move_to([max((x0 + x1) / 2, x0 + lab.width / 2 + 0.05), CY1 + 0.2, 0])
             return VGroup(band, edges, lab)
         return always_redraw(mk)
 
     def _live(self):
-        mobs = [self._band(q, s, e) for q, s, e, _ in self.bands]
+        mobs = [self._band(q, s, e, st) for q, s, e, st in self.bands]
         for p, (name, col) in NAMES.items():
             def line(p=p, col=col):
                 _, _, pts = self._state(p)
@@ -156,7 +175,7 @@ class Dashboard:
         box = RoundedRectangle(corner_radius=0.08, width=txt.width + 0.36, height=txt.height + 0.28)
         box.set_fill(CARD_FILL, 0.96).set_stroke(col, 1.2, 0.9)
         done_before = sum(1 for x in self.tr[p] if x[2] <= s and x[3] == "ok")
-        anchor = np.array([self.xs((s + e) / 2), self.ys(done_before), 0])
+        anchor = np.array([self.xs(e if st != "ok" else (s + e) / 2), self.ys(done_before), 0])   # a stop: where it stopped
         call = VGroup(box, txt.move_to(box)).move_to([self.xs(at[0]), self.ys(at[1]), 0])
         edge = call.get_top() if call.get_y() < anchor[1] else call.get_bottom()
         start = np.array([anchor[0], edge[1], 0]) if call.get_left()[0] < anchor[0] < call.get_right()[0] else edge

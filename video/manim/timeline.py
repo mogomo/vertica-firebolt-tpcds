@@ -6,12 +6,12 @@ timeline.py - the one clock of the film.
     then           chapter card (music only), take, take, ... chapter card, take ...
     end card       "Same data. Same queries. Measured." over the Rocket Software / Vertica lockup
     end_bumper     the closing Rocket Software mark
-    disclaimer     the disclaimer card, the last frame of the film; the track's own ending ends with it
+    disclaimer     the disclaimer card, the last frame of the film, in silence (the track's own ending ends with the mark)
 
 The voice is the master clock: every picture event is addressed by what is said (take + phrase),
 never by a typed second. The music (audio.py music) is the track from 0:00 to its own ending, with
 its body (between the intro and the ending) played again in the longest parts that fit, through seams where it
-sounds alike on both sides; its length is the whole film, so the video ends with the track's end, and the cold
+sounds alike on both sides; its length is the film up to the closing mark, so the track's end lands on the mark, and the cold
 open absorbs the fit.
 
     python timeline.py     # print the clock
@@ -60,7 +60,7 @@ HOLD_AFTER = {"01": 0.5, "02": 0.5, "03": 0.5, "04": 0.6, "05": 0.5, "06": 0.5, 
 TAIL = 0.9               # after the last word, before the end card
 END_CARD = 5.6           # "Same data. Same queries. Measured." with the lockup drawn under it
 END_BUMPER = 3.2         # the closing Rocket Software mark
-DISCLAIMER_LEN = 7.0     # the last card, over the track's ending
+DISCLAIMER_LEN = 7.0     # the last card, in silence after the music
 FPS_GRID = 60
 
 
@@ -126,7 +126,8 @@ def build() -> dict:
             t = tk["end"] + GAP + HOLD_AFTER.get(tk["id"], 0.0)
 
     layout(0.0)
-    to_end = takes[-1]["end"] + TAIL + END_CARD + END_BUMPER + DISCLAIMER_LEN     # seconds after the first card
+    # owner 2026-12-03: the music ends with the closing Rocket Software mark; the disclaimer follows in silence
+    to_end = takes[-1]["end"] + TAIL + END_CARD + END_BUMPER     # seconds after the first card, up to the mark's end
     music = json.loads(MUSIC_INFO.read_text()) if MUSIC_INFO.exists() else None
     c0 = music["length"] - to_end if music else BUMPER + OPEN_NOM
     if not OPEN_MIN - 0.01 <= c0 - BUMPER <= OPEN_MAX + 0.01:
@@ -136,7 +137,7 @@ def build() -> dict:
     end_bumper = end_card + END_CARD
     return {"open": c0 - BUMPER, "c0": c0, "v0": takes[0]["start"], "takes": takes,
             "fixed": to_end, "end_card": end_card, "end_bumper": end_bumper, "mark_end": end_bumper + END_BUMPER,
-            "music_end": end_bumper + END_BUMPER + DISCLAIMER_LEN, "disclaimer": end_bumper + END_BUMPER,
+            "music_end": end_bumper + END_BUMPER, "disclaimer": end_bumper + END_BUMPER,
             "total": end_bumper + END_BUMPER + DISCLAIMER_LEN}
 
 

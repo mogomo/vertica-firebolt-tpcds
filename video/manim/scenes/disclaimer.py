@@ -1,4 +1,4 @@
-"""The last frame: the short disclaimer, over the end of the music."""
+"""The last frame: the short disclaimer, in silence (the music ends with the closing mark)."""
 import textwrap
 
 from kit import *

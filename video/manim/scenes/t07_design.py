@@ -3,7 +3,7 @@ time and size), which queries each optimizer used it for, one before/after, roun
 the first two tracks."""
 from kit import *
 from scenes.common import Tracks, before_after
-from scenes.dash import Dashboard
+from scenes.dash import Dashboard, stopped
 import facts as F
 
 USED_F = ["4", "11", "23", "28", "38", "74", "87", "88", "99"]      # README "Tuned for the workload"
@@ -79,24 +79,25 @@ def build(f, tk):
     f.at(tk, "Yet for both, the total barely moved", early=0.3)
     f.play(FadeOut(VGroup(tf_, tv_, r88, r4, why)), run_time=0.4)
     f.head(["Tuned design: ", ("the same stalls.", AMBER)], sub="SF100 · round 1, replayed as recorded")
-    sp = F.spilled_gb("design")
     d = Dashboard(f, "design", "SF100, tuned design, round 1", bands=("38", "72", "85"), callouts=[
-        ("firebolt", "38", [[("Query 38: ", CORAL), ("stopped by the disk guard", WHITE_SOFT)],
-                             [(f"{sp['38']:.0f} GB spilled", GRAY_TEXT)]], (260, 82)),
-        ("firebolt", "85", [[("Query 85: ", CORAL), ("stopped again", WHITE_SOFT)],
-                             [(f"{sp['85']:.0f} GB spilled", GRAY_TEXT)]], (760, 40))])
+        stopped("design", "38", (640, 17), again=True),
+        stopped("design", "85", (760, 52), again=True)])
     d.show()
+    # each stop lands on its words and the end state stays up while the totals are spoken (each note must be read)
     t38 = d.start_of("firebolt", "38")
-    d.run_to(t38 + 20, f.cue(tk, "Firebolt again stalled on queries thirty-eight", end=True), min_time=1.5)
-    six = f.cue(tk, "Six hundred and forty-six seconds for Vertica")
-    d.run_to(d.end_of("firebolt"), min(f.cue(tk, "until its guard stopped them", end=True) + 0.3, six - 0.6), min_time=2.0)
+    d.run_to(t38 + 20, f.cue(tk, "Firebolt again stalled"), min_time=1.5)
+    d.run_to(d.end_of("firebolt", "38") + 5, f.cue(tk, "Firebolt again stalled on queries thirty-eight", end=True), min_time=1.5)
+    d.run_to(d.end_of("firebolt"), f.cue(tk, "until its guard stopped them") + 0.5, min_time=1.0)
 
     # the totals barely moved
-    f.at(tk, "Six hundred and forty-six seconds for Vertica", early=0.5)
+    f.at(tk, "for Vertica, still more than", early=0.8)
     d.hide()
     f.head(["The totals ", ("barely moved.", AMBER)], sub="SF100 · 99 queries, best of 3 rounds")
-    ch = Tracks(tracks=("base", "design"), top=0.9)
+    ch = Tracks(tracks=("base", "design"), top=0.9, width=5.8, factors=True)
     f.play(ch.show("base"), ch.show("design"), FadeIn(ch.foot), run_time=0.7)
     f.at(tk, "still more than two thousand for Firebolt")
-    note = rich([("Firebolt: queries 38 and 85 ", WHITE_SOFT), ("still did not finish", CORAL)], size=18).move_to([0, -2.95, 0])
+    r = F.total("firebolt", "design") / F.total("vertica", "design")
+    big = rich([("Even after tuning, ", WHITE_SOFT), (f"Vertica is still ≥ {r:.1f}× faster.", VERT)], size=26).move_to([0, -2.45, 0])
+    note = rich([("Firebolt again ", WHITE_SOFT), ("could not finish queries 38 and 85: it stopped them itself", CORAL)], size=18).move_to([0, -3.05, 0])
+    f.play(ch.show_factor("base"), ch.show_factor("design"), FadeIn(big, shift=UP * 0.1), run_time=0.5)
     f.play(FadeIn(note, shift=UP * 0.1), run_time=0.4)

@@ -57,7 +57,7 @@ class Tracks(VGroup):
     bar per system (lower is better; a lower bound hatched), the value at the end of the bar."""
 
     def __init__(self, tracks=("base", "design", "rewrite"), x0: float = -2.4, width: float = 6.4, top: float = 1.3,
-                 bar_h: float = 0.34, vmax: float = 2200.0):
+                 bar_h: float = 0.34, vmax: float = 2200.0, factors: bool = False):
         import facts as F
         super().__init__()
         self.groups = {}
@@ -74,17 +74,43 @@ class Tracks(VGroup):
                 b.move_to([x0, y - j * (bar_h + 0.08), 0], aligned_edge=LEFT)
                 g.add(b)
             g.name, g.bars = name, VGroup(g[1], g[2])
+            g.factor = None
+            if factors:         # owner 2026-12-03: say plainly how much faster Vertica was in each track
+                r = F.total("firebolt", tr) / F.total("vertica", tr)
+                fb_ = factor_badge(("≥ " if F.lower_bound("firebolt", tr) else "") + f"{r:.1f}×", VERT, size=22)
+                fb_.move_to([0, y - (bar_h + 0.08) / 2, 0])
+                g.factor = fb_
             self.groups[tr] = g
             self.add(g)
             y -= 2 * (bar_h + 0.08) + 0.45
+        if factors:          # one column, right of the longest bar text
+            xr = max(g.bars.get_right()[0] for g in self.groups.values()) + 0.45
+            for g in self.groups.values():
+                g.factor.set_x(xr, direction=LEFT)
+                g.add(g.factor)
+            fx0 = self.groups[tracks[0]].factor
+            self.factor_head = caps("Vertica faster by", size=10, color=VERT, spacing=0.18).next_to(fx0, UP, buff=0.18)
+            self.add(self.factor_head)
         lg = legend([("Vertica", VERT), ("Firebolt", FB)])
-        note = body("99 queries, best of 3 rounds · lower is better · ≥ a query that did not finish counts at 900 s", size=13, color=GRAY_DIM)
+        note = body("99 queries, best of 3 rounds · lower is better · ≥: includes queries Firebolt stopped itself, counted as 900 s", size=13, color=GRAY_DIM)
         self.foot = VGroup(lg, note).arrange(DOWN, buff=0.14).next_to(self, DOWN, buff=0.35)
         self.add(self.foot)
 
     def show(self, tr, run_time: float = 0.7):
         g = self.groups[tr]
         return AnimationGroup(FadeIn(g.name, shift=RIGHT * 0.1), *[grow(b, run_time) for b in g.bars], run_time=run_time)
+
+    def show_factor(self, tr):
+        g = self.groups[tr]
+        anims = [FadeIn(g.factor, scale=0.8)]
+        if tr == list(self.groups)[0] and hasattr(self, "factor_head"):
+            anims.append(FadeIn(self.factor_head))
+        return AnimationGroup(*anims)
+
+
+def cross(size: float = 0.3, color: str = CORAL) -> VGroup:
+    """An X: a query not finished."""
+    return VGroup(Line([-0.5, -0.5, 0], [0.5, 0.5, 0]), Line([-0.5, 0.5, 0], [0.5, -0.5, 0])).set_stroke(color, 4).scale(size)
 
 
 def before_after(label: str, color: str, before: str, after: str, x: float, y: float, w: float = 5.6) -> VGroup:

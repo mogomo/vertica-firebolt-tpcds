@@ -55,18 +55,44 @@ def build(f, tk):
     f.at(tk, "The engine is vectorized", early=0.3)
     f.clear_stage(run_time=0.4)
     f.head(["A vectorized, ", ("multi-threaded engine.", FB)], sub="one query uses all 22 threads of the machine")
-    lanes = VGroup(*[Line([-4.8, y, 0], [4.8, y, 0]).set_stroke(GRAY_DIM, 1, 0.6) for y in np.linspace(1.4, -2.8, 22)])
-    lane_lab = caps("22 threads", size=11, color=GRAY_TEXT, spacing=0.25).next_to(lanes, LEFT, buff=0.3)
-    f.play(Create(lanes, lag_ratio=0.02), FadeIn(lane_lab), run_time=0.6)
-    batches = VGroup(*[RoundedRectangle(corner_radius=0.03, width=0.5, height=0.12).set_fill(FB, 0.85).set_stroke(width=0)
-                       .move_to([-4.8 - (k % 3) * 0.9, ln.get_y(), 0]) for k, ln in enumerate(lanes)])
-    f.add(batches)
+    # one query (left) fans out to 22 lanes, one per thread; batches of rows (vectors) flow along every lane at once
+    X0, X1 = -3.5, 5.7
+    ys = np.linspace(1.2, -2.5, 22)
+    q = engine_card("1 query", FB, w=1.8, h=1.0, size=20).move_to([-5.45, -0.65, 0])
+    lanes = VGroup(*[Line([X0, y, 0], [X1, y, 0]).set_stroke(GRAY_DIM, 1, 0.6) for y in ys])
+    fan = VGroup(*[Line(q.card.box.get_right(), [X0, y, 0]).set_stroke(FB, 0.8, 0.35) for y in ys])
+    lane_lab = caps("22 lanes = 22 threads, one per core", size=11, color=GRAY_TEXT, spacing=0.2).move_to([X1, 1.55, 0], aligned_edge=RIGHT)
+
+    def batch():
+        return RoundedRectangle(corner_radius=0.03, width=0.42, height=0.11).set_fill(FB, 0.85).set_stroke(width=0)
+    key = VGroup(batch(), body("a vector: a batch of rows processed in one step", size=13, color=GRAY_TEXT)
+                 ).arrange(RIGHT, buff=0.15).move_to([(X0 + X1) / 2, -2.95, 0])
+    f.play(FadeIn(q, shift=RIGHT * 0.1), Create(fan, lag_ratio=0.02), Create(lanes, lag_ratio=0.02), FadeIn(lane_lab), run_time=0.7)
+    rng = np.random.default_rng(7)
+    phase, speed = rng.uniform(0, 1, len(ys)), rng.uniform(0.85, 1.2, len(ys))
+    L, per = X1 - X0, 3
+    clock = ValueTracker(0.0)
+    clock.add_updater(lambda m, dt: m.increment_value(dt))
+    f.add(clock)
+
+    def flow():
+        t, g = clock.get_value(), VGroup()
+        for i, y in enumerate(ys):
+            for k in range(per):
+                x = X0 + (t * 2.4 * speed[i] + (phase[i] + k / per) * L) % L
+                if X0 + 0.25 < x < X1 - 0.25:                 # only inside its lane
+                    g.add(batch().move_to([x, y, 0]))
+        return g
+    batches = always_redraw(flow)
+    f.add(batches)                                   # no FadeIn: the number of batches changes from frame to frame
+    f.play(FadeIn(key, shift=UP * 0.1), run_time=0.5)
     f.at(tk, "a single query uses every core")
-    f.play(*[b.animate.shift(RIGHT * 9.4) for b in batches], run_time=1.6, rate_func=linear)
-    f.remove(batches)
+    f.play(Indicate(lane_lab, color=FB, scale_factor=1.05), fan.animate.set_stroke(FB, 1.2, 0.8), run_time=0.8)
 
     # aggregating indexes
     f.at(tk, "And Firebolt offers aggregating indexes", early=0.3)
+    clock.clear_updaters()
+    f.remove(clock)
     f.clear_stage(run_time=0.4)
     f.head(["Aggregating indexes: ", ("totals kept ready.", FB)], sub="kept up to date on every insert · used by the optimizer by itself")
     code = code_card([[("CREATE AGGREGATING INDEX", KW), " ss_agg_cust_day"],

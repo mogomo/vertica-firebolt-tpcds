@@ -11,7 +11,7 @@ def build(f, tk):
     items = [addr]
     qr = ROOT / "assets" / "qr_repo.json"
     if qr.exists():
-        q = qr_code(1.7).move_to([4.9, 1.0, 0])
+        q = qr_code(1.7).move_to([4.9, -1.0, 0])         # beside the terminal card, clear of the address
         items.append(q)
     f.play(*[FadeIn(m, shift=UP * 0.1) for m in items], run_time=0.5)
     f.at(tk, "every query change")

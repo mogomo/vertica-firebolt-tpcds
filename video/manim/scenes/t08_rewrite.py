@@ -10,7 +10,7 @@ KW = VIOLET
 
 
 def fmt(prod, track, q):
-    return "not finished" if q in F.unfinished(prod, track) and F.best(prod, track)[q] >= F.LIMIT else f"{F.best(prod, track)[q]:.1f} s"
+    return "stopped by Firebolt" if q in F.unfinished(prod, track) and F.best(prod, track)[q] >= F.LIMIT else f"{F.best(prod, track)[q]:.1f} s"
 
 
 def build(f, tk):
@@ -79,8 +79,9 @@ def build(f, tk):
     f.at(tk, "while Firebolt kept the faster typical query")
     d.hide()
     f.head(["Totals, ", ("best of 3 rounds.", AMBER)], sub="SF100 · 99 queries · lower is better")
-    ch = Tracks(top=1.2)
+    ch = Tracks(top=1.2, width=5.8, factors=True)
     f.play(ch.show("base"), ch.show("design"), ch.show("rewrite"), FadeIn(ch.foot), run_time=0.9)
+    f.play(*[ch.show_factor(t) for t in ("base", "design", "rewrite")], run_time=0.45)
     gm = rich([("Typical query, fully tuned: ", WHITE_SOFT), (f"Vertica {F.geomean('vertica', 'rewrite'):.2f} s", VERT), ("  ·  ", GRAY_TEXT),
                (f"Firebolt {F.geomean('firebolt', 'rewrite'):.2f} s", FB)], size=17).move_to([0, -3.45, 0])
     f.play(FadeIn(gm, shift=UP * 0.1), run_time=0.4)

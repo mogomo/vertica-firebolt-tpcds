@@ -17,7 +17,9 @@ def build(f, tk):
     v, b = F.best("vertica", "base"), F.best("firebolt", "base")
     unf = F.unfinished("firebolt", "base")
     qs = sorted(v)
-    f.head(["Query by query: ", ("who is faster?", AMBER)], sub="SF100 · baseline · best time per query · factor on a log scale")
+    # owner 2026-12-03: make plain that these are the untuned runs, on both sides
+    f.head(["Before any tuning: ", ("who is faster, query by query?", AMBER)],
+           sub="SF100 · as delivered on both sides: default design, generated queries · best time per query")
     pitch = (X1 - X0) / len(qs)
     axis = Line([X0 - 0.1, Y0, 0], [X1 + 0.1, Y0, 0]).set_stroke(GRAY_TEXT, 1.2)
     grid = VGroup()
@@ -29,12 +31,13 @@ def build(f, tk):
     # the chart panel, as the dashboards (the earlier benchmark video at 7:07)
     frame = RoundedRectangle(corner_radius=0.12, width=PX1 - PX0, height=PY1 - PY0).set_fill(PANEL_FILL, 1) \
         .set_stroke(GRAY_DIM, 1, 0.5).move_to([(PX0 + PX1) / 2, (PY0 + PY1) / 2, 0])
-    hdr = rich([("FACTOR PER QUERY", GRAY_TEXT), ("  ·  log scale", WHITE_SOFT), ("  ·  SF100, baseline, best of 3 rounds", GRAY_DIM)],
+    hdr = rich([("FACTOR PER QUERY", GRAY_TEXT), ("  ·  log scale", WHITE_SOFT), ("  ·  SF100, best of 3 rounds", GRAY_DIM)],
                size=13, weight=BOLD).move_to([PX0 + 0.25, PY1 - 0.25, 0], aligned_edge=LEFT)
-    f.play(FadeIn(frame), FadeIn(hdr), run_time=0.4)
+    untuned = pill("no tuning · either side", AMBER, size=10).next_to(hdr, RIGHT, buff=0.4)
+    f.play(FadeIn(frame), FadeIn(hdr), FadeIn(untuned), run_time=0.4)
     up = caps("Vertica faster", size=10, color=VERT, spacing=0.2).move_to([X1 - 0.9, Y0 + H + 0.3, 0])
     dn = caps("Firebolt faster", size=10, color=FB, spacing=0.2).move_to([X1 - 0.95, Y0 - H - 0.3, 0])
-    xl = body("query 1 → 99 · grey: within 1.5 s of each other · hatched: did not finish (factor at least)", size=12, color=GRAY_DIM
+    xl = body("query 1 → 99 · grey: within 1.5 s of each other · hatched: Firebolt stopped it itself (factor at least)", size=12, color=GRAY_DIM
               ).move_to([(X0 + X1) / 2, Y0 - H - 0.75, 0])
     f.play(Create(axis), FadeIn(grid), FadeIn(up), FadeIn(dn), FadeIn(xl), run_time=0.6)
 
@@ -103,15 +106,18 @@ def build(f, tk):
     f.at(tk, "So why is its total so much higher", early=0.2)
     three = [r for r in bars if r.q in ("38", "85", "72")]
     f.play(FadeOut(note), FadeOut(ptr), FadeOut(gm), *[r.animate.set_opacity(0.15) for r in bars if r not in three],
-           *[r.animate.set_opacity(1) for r in three], run_time=0.5)
+           *[r.animate.set_fill(opacity=0.35 if r.q in unf else 0.9).set_stroke(opacity=1) for r in three], run_time=0.5)
     tags = VGroup(*[num(r.q, size=13, color=VERT).next_to(r, UP, buff=0.06) for r in three])
+    tags.add(*[body("stopped by Firebolt", size=11, color=CORAL).next_to(r, RIGHT, buff=0.08).align_to(r, UP).shift(DOWN * 0.12)
+               for r in three if r.q in unf])
     f.play(FadeIn(tags), run_time=0.3)
     f.at(tk, "cost Firebolt more than all the other ninety-six together")
     s3f = sum(b[q] for q in ("38", "85", "72"))
     s3v = sum(v[q] for q in ("38", "85", "72"))
     rest = sum(b[q] for q in qs if q not in ("38", "85", "72"))
     t = VGroup(rich([("Queries 38, 85, 72 on Firebolt: ", WHITE_SOFT), (f"≥ {s3f:,.0f} s", FB)], size=19),
-               rich([("the other 96 together: ", GRAY_TEXT), (f"{rest:,.0f} s", FB)], size=17)).arrange(DOWN, buff=0.12)
+               rich([("38 and 85: Firebolt stopped them itself, counted as 900 s", CORAL)], size=14),
+               rich([("the other 96 together: ", GRAY_TEXT), (f"{rest:,.0f} s", FB)], size=17)).arrange(DOWN, buff=0.1)
     t.move_to([-1.5, -3.4, 0])
     f.play(FadeIn(t, shift=UP * 0.1), run_time=0.5)
     f.at(tk, "Vertica answers those three in fifteen seconds")
