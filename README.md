@@ -9,6 +9,8 @@ products: a physical design for the queries each product lost (Vertica projectio
 live aggregate projections, Firebolt aggregating indexes), then queries rewritten by hand.
 Everything needed to repeat every run is in this repository.
 
+**Video (9 min):** [Vertica vs Firebolt, measured](https://youtu.be/fO2fa8RU3gg) on YouTube.
+
 **In short (SF100, 99 queries, best of 3 iterations):**
 
 | | Vertica | Firebolt |
